@@ -95,4 +95,5 @@ jobs:
             gem push "$g"
           done
       - name: Wait for the release to propagate
-        run: gem exec rubygems-await pkg/*.gem
+        # rubygems-await 0.5.4 crashes in its "info" check on RubyGems 4.1
+        run: gem exec rubygems-await --skip info pkg/*.gem
