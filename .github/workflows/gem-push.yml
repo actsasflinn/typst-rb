@@ -26,7 +26,7 @@ jobs:
           cache-version: 2
       - run: git submodule init
       - run: git submodule update
-      - run: bundle update --bundler
+      - run: bundle update
       - run: bundle exec rake compile
       - run: bundle exec rake test
 

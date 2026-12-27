@@ -29,6 +29,6 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
           cache-version: 2
-      - run: bundle update --bundler
+      - run: bundle update
       - run: bundle exec rake compile
       - run: bundle exec rake test
