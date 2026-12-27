@@ -22,6 +22,8 @@ Support for 4.1 is forthcoming with fixes in [oxidize-rb/actions](https://github
 
  Source and native gems are provided for the following platforms: `aarch64-linux` `aarch64-linux-musl` `arm64-darwin` `x64-mingw-ucrt` `x86_64-darwin` `x86_64-linux` `x86_64-linux-musl`. The gems are built from CI [gem-push](https://github.com/actsasflinn/typst-rb/actions/workflows/gem-push.yml) action and can be verified against SHA256SUMS published with the [release](https://github.com/actsasflinn/typst-rb/releases).
 
+Each native gem is also published as one smaller [content-addressable gem](https://blog.rubygems.org/2026/11/23/content-addressable-gems.html) per Ruby version, starting with Ruby 3.2. RubyGems and Bundler 4.1 or later pick these on their own, older versions keep installing the native gem for all Ruby versions.
+
 ## Installation
 
 Add the following to your gemfile and `bundle install`

@@ -16,11 +16,26 @@ spec = Bundler.load_gemspec("typst.gemspec")
 
 Gem::PackageTask.new(spec).define
 
+# rake-compiler only warns and then skips the content-addressable gems. RUBY_TARGET
+# is set in the rb-sys-dock containers.
+if ENV["RUBY_TARGET"] && !Gem::PackageTask.method_defined?(:content_addressable=)
+  abort "RubyGems #{Gem::VERSION} can't build content-addressable gems, source scripts/load-rubygems.sh first"
+end
+
 RbSys::ExtensionTask.new("typst", spec) do |ext|
   ext.lib_dir = "lib/typst"
   ext.source_pattern = "*.{rs,toml}"
   ext.cross_compile = true
   ext.cross_platform = CROSS_PLATFORMS
+  ext.content_addressable = true
+end
+
+# RubyGems 4.1 needs Ruby 3.2 or later, so nobody could install content-addressable
+# gems for older Rubies. These stay covered by the multi-ABI gems.
+CROSS_PLATFORMS.product(%w[3.0 3.1]) do |platform, abi|
+  next unless Rake::Task.task_defined?("native:#{platform}")
+
+  Rake::Task["native:#{platform}"].prerequisites.delete("native:typst:#{platform}:#{abi}")
 end
 
 Rake::Task['release'].clear
@@ -44,13 +59,13 @@ end
 
 task 'gem:native' do |t|
   CROSS_PLATFORMS.each do |platform|
-    sh "bundle exec rb-sys-dock --platform #{platform} --build"
+    sh "bundle exec rb-sys-dock --platform #{platform} --build -- . scripts/load-rubygems.sh"
   end
 end
 
 task 'gem:native:push' do |t|
   sh "gem signin"
-  CROSS_PLATFORMS.each do |platform|
-    sh "gem push pkg/typst-#{spec.version}-#{platform}.gem"
+  Dir["pkg/typst-#{spec.version}-*.gem"].each do |gem|
+    sh "gem push #{gem}"
   end
 end
