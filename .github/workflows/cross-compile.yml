@@ -1,9 +1,9 @@
-name: "Package and release the gem and the crates"
+name: "Cross compile and package, no release yet"
 on:
   workflow_dispatch:
   push:
-    tags:
-      - "v*"
+    branches:
+      - "spike-cibuildgem"
 
 permissions:
   contents: read
