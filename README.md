@@ -5,6 +5,21 @@ a new markup-based typesetting system that is powerful and easy to learn.
 
 ## Rubygems
 
+### Pre-release
+
+A pre-release gem is available to enable Ruby 4.1. Thanks to [dwightwatson](https://github.com/dwightwatson), [edouard](https://github.com/edouard), and [dmke](https://github.com/dmke) for their help on this one.
+
+Add the following to your gemfile and `bundle install`
+```ruby
+gem 'typst', '>= 0.15.1.11.pre'
+```
+
+#### Why is this a pre-release?
+
+Support for 4.1 is forthcoming with fixes in [oxidize-rb/actions](https://github.com/oxidize-rb/actions/issues/75) and [oxidize-rb/rb-sys](https://github.com/oxidize-rb/rb-sys/pull/818) needed in order for native gems to compile and push to rubygems.org. In the mean time a source gem should work for those interested in Ruby 4.1 support.
+
+### Regular release
+
  Source and native gems are provided for the following platforms: `aarch64-linux` `aarch64-linux-musl` `arm64-darwin` `x64-mingw-ucrt` `x86_64-darwin` `x86_64-linux` `x86_64-linux-musl`. The gems are built from CI [gem-push](https://github.com/actsasflinn/typst-rb/actions/workflows/gem-push.yml) action and can be verified against SHA256SUMS published with the [release](https://github.com/actsasflinn/typst-rb/releases).
 
 ## Installation
