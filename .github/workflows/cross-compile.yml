@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   compile:
-    timeout-minutes: 20
     name: "Cross compile the gem on different ruby versions"
     strategy:
       matrix:
@@ -44,7 +43,6 @@ jobs:
           version: "0.4.1"
           include-single-abi: true
   test:
-    timeout-minutes: 20
     name: "Run the test suite"
     needs: compile
     strategy:
@@ -75,7 +73,6 @@ jobs:
           version: "0.4.1"
           include-single-abi: true
   install:
-    timeout-minutes: 10
     name: "Verify the gem can be installed"
     needs: test
     strategy:
