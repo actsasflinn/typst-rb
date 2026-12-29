@@ -17,6 +17,7 @@ jobs:
     runs-on: "${{ matrix.os }}"
     env:
       RELEASE: "true"
+      RUBY_CC_VERSION: "4.1.0:4.0.10:3.4.13:3.3.14:3.2.11"
       # Ruby 3.2 built with GCC 15 (Ubuntu 26.04) doesn't set this, and clang then
       # misses "bool" in its headers. Only for Linux, Windows needs its own flags.
       BINDGEN_EXTRA_CLANG_ARGS_x86_64_unknown_linux_gnu: -DHAVE_STDBOOL_H=1
@@ -33,14 +34,13 @@ jobs:
           ruby-version: "3.2.11"
           bundler-cache: true
       - name: "Update RubyGems"
-        run: gem update --system 4.1.4
+        run: gem update --system >= 4.1
       - name: "Install cargo-about"
         run: cargo install cargo-about --features cli
       - name: "Run cibuildgem"
         uses: "shopify/cibuildgem/.github/actions/cibuildgem@main"
         with:
           step: "compile"
-          version: "0.4.1"
           include-single-abi: true
   test:
     name: "Run the test suite"
@@ -65,12 +65,11 @@ jobs:
           bundler-cache: true
       - name: "Update RubyGems"
         if: matrix.type == 'cross'
-        run: gem update --system 4.1.4
+        run: gem update --system >= 4.1
       - name: "Run cibuildgem"
         uses: "shopify/cibuildgem/.github/actions/cibuildgem@main"
         with:
           step: "test_${{ matrix.type }}"
-          version: "0.4.1"
           include-single-abi: true
   install:
     name: "Verify the gem can be installed"
@@ -83,9 +82,8 @@ jobs:
       - name: "Setup Ruby"
         uses: "ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b" # v1.353.0
         with:
-          ruby-version: "4.1.0"
+          ruby-version: "${{ matrix.ruby }}"
       - name: "Run cibuildgem"
         uses: "shopify/cibuildgem/.github/actions/cibuildgem@main"
         with:
           step: "install"
-          version: "0.4.1"
