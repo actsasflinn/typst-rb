@@ -38,7 +38,7 @@ jobs:
       - name: "Install cargo-about"
         run: cargo install cargo-about --features cli
       - name: "Run cibuildgem"
-        uses: "shopify/cibuildgem/.github/actions/cibuildgem@main"
+        uses: "shopify/cibuildgem/.github/actions/cibuildgem@9b7e59c8aab55cb8467d685eb67f743de1b940c7"
         with:
           step: "compile"
           include-single-abi: true
@@ -67,7 +67,7 @@ jobs:
         if: matrix.type == 'cross'
         run: gem update --system >= 4.1
       - name: "Run cibuildgem"
-        uses: "shopify/cibuildgem/.github/actions/cibuildgem@main"
+        uses: "shopify/cibuildgem/.github/actions/cibuildgem@9b7e59c8aab55cb8467d685eb67f743de1b940c7"
         with:
           step: "test_${{ matrix.type }}"
           include-single-abi: true
@@ -84,6 +84,6 @@ jobs:
         with:
           ruby-version: "${{ matrix.ruby }}"
       - name: "Run cibuildgem"
-        uses: "shopify/cibuildgem/.github/actions/cibuildgem@main"
+        uses: "shopify/cibuildgem/.github/actions/cibuildgem@9b7e59c8aab55cb8467d685eb67f743de1b940c7"
         with:
           step: "install"
