@@ -11,7 +11,32 @@
 
 Ruby language binding to #link("https://github.com/typst/typst")[typst], a new markup-based typesetting system that is powerful and easy to learn.
 
-=== Rubygems
+== Rubygems
+
+=== Pre-release
+
+A pre-release gem is available to enable Ruby 4.1 and to enable content-addressable gems. Thanks to #link("https://github.com/dwightwatson")[dwightwatson], #link("https://github.com/edouard")[edouard], and #link("https://github.com/dmke")[dmke] for their help on Ruby 4.1 and #link("https://github.com/dmke")[dmke] for his help on content-addressable gems.
+
+Add the following to your gemfile and `bundle install`
+```ruby
+gem 'typst', '>= 0.15.1.11.pre2'
+```
+
+Or install:
+
+```
+gem install typst -v 0.15.1.11.pre2 --pre
+```
+
+==== Why is this a pre-release?
+
+Support for 4.1 is forthcoming with fixes in #link("https://github.com/oxidize-rb/actions/issues/75")[oxidize-rb/actions] and #link("https://github.com/oxidize-rb/rb-sys/pull/818")[oxidize-rb/rb-sys] needed in order for native gems to compile and push to rubygems.org. In the mean time a source gem should work for those interested in Ruby 4.1 support.
+
+==== Content-Addressable Gems
+
+Each native gem is also published as one smaller #link("https://blog.rubygems.org/2026/11/23/content-addressable-gems.html")[content-addressable gem] per Ruby version, starting with Ruby 3.2. RubyGems and Bundler 4.1 or later pick these on their own, older versions keep installing the native gem for all Ruby versions.
+
+=== Regular release
 
  Source and native gems are provided for the following platforms: `aarch64-linux` `aarch64-linux-musl` `arm64-darwin` `x64-mingw-ucrt` `x86_64-darwin` `x86_64-linux` `x86_64-linux-musl`. The gems are built from CI #link("https://github.com/actsasflinn/typst-rb/actions/workflows/gem-push.yml")[gem-push] action and can be verified against SHA256SUMS published with the #link("https://github.com/actsasflinn/typst-rb/releases")[release].
 
