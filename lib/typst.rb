@@ -103,10 +103,10 @@ require "yaml"
 
 begin
   # native precompiled gems package shared libraries in <gem_dir>/lib/typst/<ruby_version>
-  RUBY_VERSION =~ /(\d+\.\d+)/
-  require_relative "typst/#{Regexp.last_match(1)}/typst"
+  ruby_version = /(\d+\.\d+)/.match(RUBY_VERSION)
+  require "typst/#{ruby_version}/typst"
 rescue LoadError
-  require_relative "typst/typst"
+  require "typst/typst"
 end
 
 require_relative "base"
