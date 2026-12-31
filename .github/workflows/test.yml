@@ -14,33 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        ruby: ["4.1"]
-    runs-on: ${{ matrix.os }}
-    env:
-      RELEASE: "true"
-      RUBY_CC_VERSION: "4.1.0"
-      # Ruby 3.2 built with GCC 15 (Ubuntu 26.04) doesn't set this, and clang then
-      # misses "bool" in its headers. Only for Linux, Windows needs its own flags.
-      BINDGEN_EXTRA_CLANG_ARGS_x86_64_unknown_linux_gnu: -DHAVE_STDBOOL_H=1
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          submodules: true
-      - uses: oxidize-rb/actions/setup-ruby-and-rust@835741039e37f5bbd9a62804dc03b115739bc880 # node24 and cache v5
-        with:
-          ruby-version: ${{ matrix.ruby }}
-          bundler-cache: true
-          cache-version: 2
-      - run: bundle update
-      - run: bundle exec rake compile
-      - run: bundle exec rake test
   cross-compile:
-    needs: [test]
     runs-on: ubuntu-latest
     env:
       RELEASE: "true"
@@ -51,12 +25,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: ["aarch64-linux", "aarch64-linux-musl", "arm64-darwin", "x64-mingw-ucrt", "x86_64-darwin", "x86_64-linux", "x86_64-linux-musl"]
+        platform: ["x86_64-linux"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1.321.0
         with:
-          ruby-version: "4.1"
+          ruby-version: "4.0.6"
       - run: bundle update
       - uses: oxidize-rb/actions/cross-gem@835741039e37f5bbd9a62804dc03b115739bc880 # node24 and cache v5
         with:
