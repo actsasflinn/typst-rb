@@ -22,6 +22,8 @@ jobs:
         ruby: ["4.1"]
     runs-on: ${{ matrix.os }}
     env:
+      RELEASE: "true"
+      RUBY_CC_VERSION: "4.1.0"
       # Ruby 3.2 built with GCC 15 (Ubuntu 26.04) doesn't set this, and clang then
       # misses "bool" in its headers. Only for Linux, Windows needs its own flags.
       BINDGEN_EXTRA_CLANG_ARGS_x86_64_unknown_linux_gnu: -DHAVE_STDBOOL_H=1
@@ -41,6 +43,8 @@ jobs:
     needs: [test]
     runs-on: ubuntu-latest
     env:
+      RELEASE: "true"
+      RUBY_CC_VERSION: "4.1.0"
       # Ruby 3.2 built with GCC 15 (Ubuntu 26.04) doesn't set this, and clang then
       # misses "bool" in its headers. Only for Linux, Windows needs its own flags.
       BINDGEN_EXTRA_CLANG_ARGS_x86_64_unknown_linux_gnu: -DHAVE_STDBOOL_H=1
@@ -52,7 +56,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1.321.0
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
       - run: bundle update
       - uses: oxidize-rb/actions/cross-gem@835741039e37f5bbd9a62804dc03b115739bc880 # node24 and cache v5
         with:
